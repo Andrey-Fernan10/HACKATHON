@@ -1,0 +1,19 @@
+# Environment variable
+.env
+.env.*
+!.env.example
+.env.properties
+
+# Secrets
+*.pem
+*.key
+
+# IDE
+.idea/
+.vscode/
+
+# Build
+target/
+.vscode/
+target/
+.env
