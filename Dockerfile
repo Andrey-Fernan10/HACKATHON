@@ -5,10 +5,10 @@ WORKDIR /workspace
 COPY backend/pom.xml backend/pom.xml
 COPY backend/src backend/src
 
-RUN mvn -f backend/pom.xml -DskipTests clean package
+# Copia o frontend para dentro do backend (pasta static)
+COPY frontend/ backend/src/main/resources/static/
 
-# Diagnóstico: mostra o manifest do jar nos logs (pode remover depois)
-RUN cd backend/target && jar xf app.jar META-INF/MANIFEST.MF && cat META-INF/MANIFEST.MF
+RUN mvn -f backend/pom.xml -DskipTests clean package
 
 # ---------- Run ----------
 FROM eclipse-temurin:17-jre

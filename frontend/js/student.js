@@ -1,5 +1,5 @@
-const API_URL = 'http://localhost:8080/api/questions';
-const ANSWERS_API_URL = 'http://localhost:8080/api/answers';
+const API_URL = '/api/questions';
+const ANSWERS_API_URL = '/api/answers';
 
 const feed = document.getElementById('feed');
 const searchForm = document.getElementById('form-search');

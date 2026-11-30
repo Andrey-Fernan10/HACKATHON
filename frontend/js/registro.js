@@ -11,7 +11,7 @@ formRegistro.addEventListener('submit', async (event) => {
     };
 
     try {
-        const response = await fetch('http://localhost:8080/api/auth/register', {
+        const response = await fetch('/api/auth/register', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(userData)
@@ -25,7 +25,7 @@ formRegistro.addEventListener('submit', async (event) => {
         }
 
         alert('Cadastro realizado com sucesso!');
-        window.location.href = 'login.html';
+        window.location.href = '/html/login.html';
     } catch (error) {
         alert('Não foi possível conectar ao servidor. O cadastro não foi salvo.');
     }

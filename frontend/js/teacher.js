@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:8080/api/questions';
+const API_URL = '/api/questions';
 const feed = document.getElementById('feed');
 const message = document.getElementById('message');
 

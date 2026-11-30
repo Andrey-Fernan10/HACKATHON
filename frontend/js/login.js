@@ -2,9 +2,9 @@ const formLogin = document.getElementById('form-login');
 
 function redirectByRole(role) {
     if (role === 'Teacher') {
-        window.location.href = 'teacher.html';
+        window.location.href = '/html/teacher.html';
     } else {
-        window.location.href = 'student.html';
+        window.location.href = '/html/student.html';
     }
 }
 
@@ -15,7 +15,7 @@ formLogin.addEventListener('submit', async (event) => {
     const password = document.getElementById('password').value;
 
     try {
-        const response = await fetch('http://localhost:8080/api/auth/login', {
+        const response = await fetch('/api/auth/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email, password })
