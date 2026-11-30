@@ -50,3 +50,9 @@ Copiem o modelo abaixo sempre que precisarem de uma entrada nova.
 3. **Identificar IA e validação humana:** usar selos visuais diferentes para triagem ou sugestão da IA e resposta validada por monitor ou professor. A resposta final só é exibida após confirmação humana.
 4. **Informações mínimas para triagem:** enunciado claro, disciplina ou tema e a dúvida concreta. Quando aplicável, pedir também o que o aluno tentou ou onde travou.
 5. **Encontrar respostas confiáveis:** mostrar a origem e a validação humana da resposta; permitir busca e filtros por disciplina ou tema, priorizando perguntas respondidas.
+
+## 29/11/2026 — Deploy com PostgreSQL
+
+- **Decisão:** usar PostgreSQL no Supabase para a aplicação publicada, conectar pelo Session pooler e publicar o serviço Spring Boot no Render com Docker.
+- **Alternativas consideradas:** manter o banco SQLite local ou usar uma conexão direta ao banco.
+- **Motivo:** o PostgreSQL gerenciado oferece um banco persistente compartilhado para produção, e o Session pooler é compatível com a rede IPv4 do Render. O RLS fica habilitado sem políticas para clientes públicos; o back-end usa credenciais server-side.

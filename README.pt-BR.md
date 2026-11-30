@@ -111,7 +111,8 @@ Back-End:
   - Java JDK 17
   - Apache Maven
   - Spring Boot 3.3.5
-  - SQLite
+  - PostgreSQL
+  - Variáveis de ambiente / `.env` com DATABASE_URL, DATABASE_USER, DATABASE_PASSWORD e, opcionalmente, GEMINI_API_KEY e GEMINI_MODEL
 
 Front-End:
   - Navegador Web atualizado
@@ -122,28 +123,25 @@ Ferramentas de desenvolvimento:
 
 ### Back-end
 
-# comandos para instalar dependências e subir o back-end
-
-### Back-end
-
 ```bash
-#    (As dependências do Spring Boot e do SQLite vêm do pom.xml e são baixadas automaticamente pelo Maven;
-cd backend && .\mvnw.cmd clean spring-boot:run
+cd backend
+mvn spring-boot:run
 ```
 
-### Front-end
+Execute uma vez `backend/src/main/resources/schema.sql` no SQL Editor do Supabase antes de iniciar a aplicação. Para desenvolvimento local, crie um banco PostgreSQL e copie `.env.example` para `.env`, depois configure os dados de conexão.
 
+### Deploy no Render com Supabase
 
-# comandos para instalar dependências e subir o front-end
+1. No Supabase, abra **SQL Editor**, execute `backend/src/main/resources/schema.sql` e selecione **Connect → Session pooler**. Use o host do pooler na porta `5432`, banco `postgres` e usuário `postgres.<ref-do-projeto>`.
+2. No Render, crie um **Web Service** conectado a este repositório e selecione **Docker**. Mantenha a raiz do repositório como contexto de build para o Render encontrar o `Dockerfile` da raiz.
+3. Configure `DATABASE_URL` como `jdbc:postgresql://<host-do-pooler>:5432/postgres?sslmode=require`, `DATABASE_USER` como `postgres.<ref-do-projeto>` e `DATABASE_PASSWORD` como a senha do banco Supabase. Adicione `GEMINI_API_KEY` se precisar da triagem com IA.
+4. A aplicação valida o schema existente ao iniciar (`ddl-auto=validate`); ela não cria nem atualiza tabelas de produção.
 
+Não envie `.env` nem credenciais do banco ao Git. O RLS fica habilitado sem políticas para clientes públicos; a aplicação acessa o PostgreSQL com credenciais server-side.
 
 ## CI/CD
 
 Pipeline de GitHub Actions configurada para executar build, lint e testes em pull requests e pushes na branch main (ajustar conforme os workflows ativos no repositório).
-
-## Deploy
-
-O deploy automático ainda não foi configurado.
 
 ## Links
 

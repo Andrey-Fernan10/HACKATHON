@@ -102,8 +102,8 @@ Back-End:
   - Java JDK 17
   - Apache Maven
   - Spring Boot 3.3.5
-  - SQLite
-  - Environment variables / .env with GEMINI_API_KEY (and optional GEMINI_MODEL)
+  - PostgreSQL
+  - Environment variables / .env with DATABASE_URL, DATABASE_USER, DATABASE_PASSWORD, and optionally GEMINI_API_KEY and GEMINI_MODEL
 
 Front-End:
   - Up-to-date Web Browser
@@ -114,28 +114,25 @@ Development tools:
 
 ### Back-end
 
-# commands to install dependencies and start the back-end
-
-### Back-end
-
 ```bash
-# Spring Boot and SQLite dependencies come from pom.xml and are downloaded automatically by Maven;
-cd backend && .\mvnw.cmd clean spring-boot:run
+cd backend
+mvn spring-boot:run
 ```
 
-### Front-end
+Run `backend/src/main/resources/schema.sql` once in the Supabase SQL Editor before starting the application. For local development, create a PostgreSQL database and copy `.env.example` to `.env`, then set the connection values.
 
+### Deploy to Render with Supabase
 
-# commands to install dependencies and start the front-end
+1. In Supabase, open **SQL Editor**, run `backend/src/main/resources/schema.sql`, then select **Connect → Session pooler**. Use the pooler host on port `5432`, database `postgres`, and the username `postgres.<project-ref>`.
+2. In Render, create a **Web Service** from this repository and select **Docker**. Keep the repository root as the build context so Render finds the root `Dockerfile`.
+3. Configure `DATABASE_URL` as `jdbc:postgresql://<pooler-host>:5432/postgres?sslmode=require`, `DATABASE_USER` as `postgres.<project-ref>`, and `DATABASE_PASSWORD` as the Supabase database password. Add `GEMINI_API_KEY` if AI triage is needed.
+4. The application validates the existing schema at startup (`ddl-auto=validate`); it does not create or update production tables.
 
+Do not commit `.env` or database credentials. RLS is enabled with no client-facing policies; the application accesses PostgreSQL through its server-side database credentials.
 
 ## CI/CD
 
 GitHub Actions pipeline configured to run build, lint, and tests on pull requests and pushes to the main branch (update according to active workflows in the repository).
-
-## Deploy
-
-Automated deployment has not been configured yet.
 
 ## Links
 

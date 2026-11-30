@@ -50,3 +50,9 @@ Copy the template below whenever you need a new entry.
 3. **Distinguish AI from human validation:** use separate visual labels for AI triage or suggestions and answers validated by a tutor or instructor. Show an answer as final only after human confirmation.
 4. **Minimum information for triage:** a clear prompt, course or topic, and the specific question. When applicable, also ask what the student has tried or where they got stuck.
 5. **Find trustworthy answers:** show the answer's source and human-validation status; allow search and filters by course or topic, prioritizing answered questions.
+
+## 29/11/2026 — PostgreSQL deployment
+
+- **Decision:** use PostgreSQL on Supabase for the deployed application and connect through its Session pooler; deploy the Spring Boot service on Render with Docker.
+- **Alternatives considered:** keep the local SQLite database or use a direct database connection.
+- **Rationale:** the managed PostgreSQL database supports a shared persistent production database, while the Session pooler works with Render's IPv4 networking. RLS is enabled without public client policies; the backend uses server-side database credentials.
